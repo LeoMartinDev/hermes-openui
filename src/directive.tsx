@@ -3,7 +3,9 @@ import {
   type PluginContext,
   useQuery,
 } from "@hermes/plugin-sdk";
+import { Renderer } from "@openuidev/react-lang";
 import { isValidDocId } from "./doc-id";
+import { library } from "./library";
 
 interface Doc {
   id: string;
@@ -43,12 +45,6 @@ export function makeDirective(ctx: PluginContext) {
     if (doc.isError || !doc.data)
       return <Note text={`OpenUI : document « ${id} » introuvable.`} />;
 
-    return (
-      <pre
-        style={{ whiteSpace: "pre-wrap", color: "var(--ui-text-secondary)" }}
-      >
-        {doc.data.source}
-      </pre>
-    );
+    return <Renderer response={doc.data.source} library={library} />;
   };
 }
