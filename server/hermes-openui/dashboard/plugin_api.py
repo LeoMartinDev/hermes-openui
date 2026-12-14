@@ -6,6 +6,7 @@ fetches them here to render ::openui{id="<id>"} directives.
 """
 from __future__ import annotations
 
+import json
 import re
 from pathlib import Path
 
@@ -39,3 +40,15 @@ def get_doc(doc_id: str) -> dict:
     if len(raw) > MAX_DOC_BYTES:
         raise HTTPException(status_code=413, detail="document too large")
     return {"id": doc_id, "source": raw.decode("utf-8", errors="replace")}
+
+
+@router.get("/settings")
+def get_settings() -> dict:
+    """Raw display settings; the desktop plugin whitelists the values."""
+    try:
+        data = json.loads((data_dir() / "settings.json").read_text(encoding="utf-8")[:4096])
+    except (FileNotFoundError, ValueError):
+        return {}
+    if not isinstance(data, dict):
+        return {}
+    return {k: v for k, v in data.items() if isinstance(v, str)}

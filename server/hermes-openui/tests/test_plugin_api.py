@@ -44,6 +44,17 @@ class BackendTest(unittest.TestCase):
         (self.tmp / "docs" / "big.oui").write_bytes(b"x" * (plugin_api.MAX_DOC_BYTES + 1))
         self.assertEqual(self.client.get("/doc/big").status_code, 413)
 
+    def test_settings_default_empty(self):
+        self.assertEqual(self.client.get("/settings").json(), {})
+
+    def test_settings_keeps_string_values_only(self):
+        (self.tmp / "settings.json").write_text('{"density": "compact", "radius": 3, "card": "flat"}', encoding="utf-8")
+        self.assertEqual(self.client.get("/settings").json(), {"density": "compact", "card": "flat"})
+
+    def test_settings_invalid_json_is_empty(self):
+        (self.tmp / "settings.json").write_text("{nope", encoding="utf-8")
+        self.assertEqual(self.client.get("/settings").json(), {})
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -4,8 +4,10 @@ import {
   useQuery,
 } from "@hermes/plugin-sdk";
 import { Renderer } from "@openuidev/react-lang";
+import type { CSSProperties } from "react";
 import { isValidDocId } from "./doc-id";
 import { library } from "./library";
+import { type Settings, settingsToVars } from "./theme";
 
 interface Doc {
   id: string;
@@ -38,6 +40,11 @@ export function makeDirective(ctx: PluginContext) {
       retryDelay: 1000,
       staleTime: Number.POSITIVE_INFINITY,
     });
+    const settings = useQuery({
+      queryKey: ["hermes-openui", "settings"],
+      queryFn: () => ctx.rest<Settings>("/settings"),
+      refetchInterval: 30_000,
+    });
 
     if (!valid)
       return <Note text="OpenUI : identifiant de document invalide." />;
@@ -45,6 +52,10 @@ export function makeDirective(ctx: PluginContext) {
     if (doc.isError || !doc.data)
       return <Note text={`OpenUI : document « ${id} » introuvable.`} />;
 
-    return <Renderer response={doc.data.source} library={library} />;
+    return (
+      <div style={settingsToVars(settings.data) as CSSProperties}>
+        <Renderer response={doc.data.source} library={library} />
+      </div>
+    );
   };
 }
