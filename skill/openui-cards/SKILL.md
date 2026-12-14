@@ -1,6 +1,6 @@
 ---
 name: openui-cards
-description: "Use when a desktop reply lists items. Draw OpenUI cards."
+description: "Use when a desktop reply lists mails or items: show cards."
 version: 0.1.0
 metadata:
   hermes:
@@ -11,7 +11,8 @@ metadata:
 
 ## When to use
 
-- The chat is in the Hermes **desktop app** and the answer is a list of comparable items (emails first).
+- **Platform: desktop** (Hermes desktop app) and the answer lists several comparable items — emails first, even fictitious ones.
+  Then the cards ARE the answer: do not write the list as text.
 - Never on Discord, Telegram or in cron jobs: answer in plain text there (the directive would show as raw text).
 
 ## How
