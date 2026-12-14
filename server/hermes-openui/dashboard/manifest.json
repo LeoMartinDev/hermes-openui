@@ -1,0 +1,8 @@
+{
+  "name": "hermes-openui",
+  "label": "OpenUI",
+  "description": "Serves OpenUI documents to the hermes-openui desktop plugin.",
+  "version": "0.1.0",
+  "tab": { "hidden": true },
+  "api": "plugin_api.py"
+}

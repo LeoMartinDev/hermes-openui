@@ -1,0 +1,12 @@
+name: hermes-openui
+label: OpenUI
+kind: standalone
+version: 0.1.0
+author: Léo Martin
+description: >
+  Backend of the hermes-openui desktop plugin. Serves the OpenUI Lang documents
+  the agent writes under plugin-data/hermes-openui/docs/ so Hermes Desktop can
+  render ::openui{id="..."} directives as inline cards.
+requires_hermes: ">=1.0.0"
+provides_tools: []
+provides_hooks: []
