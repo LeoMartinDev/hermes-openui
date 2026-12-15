@@ -7,7 +7,7 @@ const prompt = library.prompt({
   additionalRules: [
     "Write the program in the .oui file, never in the chat message.",
     "User-facing text in French.",
-    "There are no charts, forms or buttons: show trends with Stat, comparisons with Table.",
+    "There are no forms or buttons: show figures with Stat and Charts, comparisons with Table.",
   ],
   examples: EXAMPLES,
 });

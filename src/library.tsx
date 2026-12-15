@@ -1,16 +1,21 @@
 import { createLibrary } from "@openuidev/react-lang";
 import { Badge } from "./components/badge/badge";
+import { BarChart } from "./components/bar-chart/bar-chart";
+import { BarList } from "./components/bar-list/bar-list";
 import { registerBlocks } from "./components/block";
 import { Callout } from "./components/callout/callout";
 import { Card } from "./components/card/card";
 import { Checklist } from "./components/checklist/checklist";
 import { Collapsible } from "./components/collapsible/collapsible";
+import { DonutChart } from "./components/donut-chart/donut-chart";
 import { Grid } from "./components/grid/grid";
 import { Heading } from "./components/heading/heading";
 import { KeyValue } from "./components/key-value/key-value";
 import { Link } from "./components/link/link";
+import { LineChart } from "./components/line-chart/line-chart";
 import { Row } from "./components/row/row";
 import { Separator } from "./components/separator/separator";
+import { Sparkline } from "./components/sparkline/sparkline";
 import { Stack } from "./components/stack/stack";
 import { Stat } from "./components/stat/stat";
 import { Table } from "./components/table/table";
@@ -32,6 +37,11 @@ const components = [
   Table,
   Checklist,
   KeyValue,
+  LineChart,
+  BarChart,
+  BarList,
+  DonutChart,
+  Sparkline,
 ];
 
 registerBlocks(...components.map((c) => c.ref));
@@ -64,6 +74,21 @@ export const library = createLibrary({
       notes: [
         "- Stat change keeps its sign (+2,4 % / -1,1 %); never add arrows or colors yourself.",
         "- Format numbers the French way: 1 250 €, 3,2 %.",
+      ],
+    },
+    {
+      name: "Charts",
+      components: [
+        "LineChart",
+        "BarChart",
+        "BarList",
+        "DonutChart",
+        "Sparkline",
+      ],
+      notes: [
+        "- LineChart: trend over time; BarChart: compare categories; BarList: ranked items; DonutChart: shares of a total.",
+        "- Values are plain numbers, put the unit in the Heading or series name.",
+        "- Sparkline goes inside a Card under a Stat.",
       ],
     },
   ],
