@@ -15,6 +15,7 @@ import {
   ReadOnlyField,
 } from "../form/field-ui";
 import { TONE_COLOR } from "../tone";
+import { t } from "../../i18n";
 
 export function SelectView({
   name,
@@ -61,7 +62,7 @@ export function SelectView({
           borderColor: error ? TONE_COLOR.danger : undefined,
         }}
       >
-        <option value="">Choisir…</option>
+        <option value="">{t.choose}</option>
         {options.map((option, index) => (
           <option key={`${index}-${option}`} value={option}>
             {option}

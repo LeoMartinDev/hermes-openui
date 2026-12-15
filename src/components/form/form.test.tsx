@@ -87,7 +87,7 @@ test("formats the submitted message with French values and skips empty optional 
       "Ton voyage",
       "- Destination: Lisbonne",
       "- Durée: 1 semaine",
-      "- Budget: 1 500 €",
+      "- Budget: 1\u202f500 €",
       "- Centres d'intérêt: Culture, Gastronomie",
     ].join("\n"),
   );
@@ -125,7 +125,7 @@ test("required fields block submit with an inline error", () => {
 test("field answers and defaults are normalized per field type", () => {
   expect(formatFieldAnswer(tripFields[0], "  Lyon  ")).toBe("Lyon");
   expect(formatFieldAnswer(tripFields[1], "2 semaines")).toBe("2 semaines");
-  expect(formatFieldAnswer(tripFields[2], 1500)).toBe("1 500 €");
+  expect(formatFieldAnswer(tripFields[2], 1500)).toBe("1\u202f500 €");
   expect(formatFieldAnswer(tripFields[3], ["Culture", "Nature"])).toBe(
     "Culture, Nature",
   );

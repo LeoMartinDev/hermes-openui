@@ -1,14 +1,7 @@
-export function formatFrenchNumber(value: number): string {
-  if (!Number.isFinite(value)) return "";
-  const rounded = Math.round(value * 100) / 100;
-  const negative = rounded < 0;
-  const [whole, frac] = String(Math.abs(rounded)).split(".");
-  const grouped = (whole ?? "0").replace(/\B(?=(\d{3})+(?!\d))/g, " ");
-  return `${negative ? "-" : ""}${grouped}${frac ? `,${frac}` : ""}`;
-}
+import { formatNumber } from "./components/chart/format";
 
 export function formatWithUnit(value: number, unit?: string): string {
-  const number = formatFrenchNumber(value);
+  const number = Number.isFinite(value) ? formatNumber(value) : "";
   return unit ? `${number} ${unit}` : number;
 }
 

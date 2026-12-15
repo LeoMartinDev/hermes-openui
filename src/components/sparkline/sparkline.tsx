@@ -6,6 +6,7 @@ import { formatNumber } from "../chart/format";
 import { linePath, type Point } from "../chart/path";
 import { ChartTooltip, type TooltipState } from "../chart/tooltip";
 import { TONE_COLOR, type Tone, toneSchema } from "../tone";
+import { t } from "../../i18n";
 
 export function sparklineTone(values: number[]): Tone {
   const finite = values.filter((value) => Number.isFinite(value));
@@ -58,8 +59,8 @@ export function SparklineView({
   const last = finite[finite.length - 1] ?? 0;
   const description =
     finite.length > 1
-      ? `Tendance : de ${formatNumber(first)} à ${formatNumber(last)}.`
-      : `Tendance : ${formatNumber(first)}.`;
+      ? t.trend(formatNumber(first), formatNumber(last))
+      : t.trend(formatNumber(first), formatNumber(first));
   const slot = WIDTH / values.length;
 
   return (

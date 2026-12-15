@@ -1,37 +1,20 @@
-// Generates the server-side validator, shipped with the backend plugin in
-// server/hermes-openui/validator/: the library's JSON schema plus a small Node script
-// (scripts/validate-cli.ts) that only needs @openuidev/lang-core at runtime.
-// Install on the server: cd <plugin>/validator && npm ci --ignore-scripts
+// Generates the server-side validator shipped in hermes-openui/validator/:
+// the library's JSON schema plus scripts/validate-cli.ts bundled with its
+// dependencies, so the server only needs `node` (no npm install, no
+// install scripts).
 import { library } from "../src/library";
 
-const out = "server/hermes-openui/validator";
-const pkg = await Bun.file(
-  "node_modules/@openuidev/lang-core/package.json",
-).json();
+const out = "hermes-openui/validator";
 
 await Bun.write(
   `${out}/schema.json`,
   `${JSON.stringify({ root: library.root, schema: library.toJSONSchema() })}\n`,
-);
-await Bun.write(
-  `${out}/package.json`,
-  `${JSON.stringify(
-    {
-      name: "hermes-openui-validator",
-      private: true,
-      type: "module",
-      dependencies: { "@openuidev/lang-core": pkg.version },
-    },
-    null,
-    2,
-  )}\n`,
 );
 
 const result = await Bun.build({
   entrypoints: ["scripts/validate-cli.ts"],
   target: "node",
   format: "esm",
-  packages: "external",
   naming: "validate.mjs",
   outdir: out,
   banner:
@@ -41,6 +24,6 @@ if (!result.success) {
   console.error(result.logs.join("\n"));
   process.exit(1);
 }
-console.log(`wrote ${out}/{schema.json,package.json,validate.mjs}`);
+console.log(`wrote ${out}/{schema.json,validate.mjs}`);
 
 export {};

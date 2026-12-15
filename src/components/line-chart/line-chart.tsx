@@ -9,6 +9,7 @@ import { areaPath, linePath, type Point } from "../chart/path";
 import { labelStride, linearScale, niceScale } from "../chart/scale";
 import { ChartTooltip, type TooltipState } from "../chart/tooltip";
 import { tint } from "../tone";
+import { t } from "../../i18n";
 
 interface Series {
   name: string;
@@ -49,7 +50,7 @@ export function LineChartView({
   const baseline = PLOT.top + plotHeight;
   const stride = labelStride(labels.length);
   const names = visible.map((item) => item.name).join(", ");
-  const description = `Graphique en lignes : ${names} sur ${labels.length} point${labels.length > 1 ? "s" : ""}.`;
+  const description = t.lineChart(names, labels.length);
 
   const hover = (left: number, top: number, label: string, value: number) => {
     setTip({

@@ -7,6 +7,7 @@ import { SeriesLegend } from "../chart/legend";
 import { seriesColor } from "../chart/palette";
 import { labelStride, linearScale, niceScale } from "../chart/scale";
 import { ChartTooltip, type TooltipState } from "../chart/tooltip";
+import { t } from "../../i18n";
 
 interface Series {
   name: string;
@@ -68,7 +69,7 @@ export function BarChartView({
   const band = plotWidth / labels.length;
   const stride = labelStride(labels.length);
   const names = visible.map((item) => item.name).join(", ");
-  const description = `Graphique en barres ${stacked ? "empilées" : "groupées"} : ${names} sur ${labels.length} catégorie${labels.length > 1 ? "s" : ""}.`;
+  const description = t.barChart(stacked, names, labels.length);
 
   const groupWidth = band * 0.68;
   const gap = 2;

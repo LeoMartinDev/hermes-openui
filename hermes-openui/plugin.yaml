@@ -1,0 +1,15 @@
+name: hermes-openui
+label: OpenUI cards
+kind: standalone
+version: 0.2.0
+author: Léo Martin
+description: >
+  Unofficial OpenUI renderer for Hermes Desktop: the agent answers with inline
+  cards, tables, charts, checklists, forms and follow-up buttons that follow
+  the app's theme. Built on OpenUI Lang (@openuidev), not affiliated with it.
+requires_hermes: ">=1.0.0"
+provides_tools:
+  - openui_show
+  - openui_state
+  - openui_settings
+provides_hooks: []

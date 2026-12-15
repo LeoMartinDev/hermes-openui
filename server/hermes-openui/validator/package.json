@@ -1,8 +1,0 @@
-{
-  "name": "hermes-openui-validator",
-  "private": true,
-  "type": "module",
-  "dependencies": {
-    "@openuidev/lang-core": "1.3.0"
-  }
-}

@@ -13,6 +13,7 @@ import {
 } from "react";
 import { z } from "zod/v4";
 import { useHost } from "../../host";
+import { t } from "../../i18n";
 import { SendFailure } from "../../send";
 import { fetchState, updateState } from "../../state";
 import { Children } from "../block";
@@ -29,7 +30,7 @@ export function FormView({
   name,
   title,
   children,
-  submitLabel = "Envoyer",
+  submitLabel = t.submit,
   locked = false,
   failed = false,
   onSubmit,
@@ -211,7 +212,7 @@ function FormConnected({
         <FormView
           name={name}
           title={title}
-          submitLabel={submit ?? "Envoyer"}
+          submitLabel={submit ?? t.submit}
           locked={locked}
           failed={failed}
           onSubmit={submitForm}

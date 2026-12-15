@@ -5,6 +5,7 @@ import { ChartEmpty } from "../chart/empty";
 import { formatNumber } from "../chart/format";
 import { seriesColor } from "../chart/palette";
 import { ChartTooltip, type TooltipState } from "../chart/tooltip";
+import { t } from "../../i18n";
 
 interface Item {
   label: string;
@@ -40,7 +41,7 @@ export function BarListView({ items }: { items: Item[] }) {
 
   const max = valid.reduce((best, item) => Math.max(best, item.value), 0);
   const height = items.length * ROW + PAD * 2;
-  const description = `Barres horizontales : ${items.length} élément${items.length > 1 ? "s" : ""}, maximum ${formatNumber(max)}.`;
+  const description = t.barList(items.length, formatNumber(max));
 
   return (
     <div style={{ position: "relative", minWidth: 0 }}>

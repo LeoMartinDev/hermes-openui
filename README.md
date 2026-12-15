@@ -16,19 +16,19 @@ Directives are one line, max 2048 chars and cannot contain braces, hence the fil
 
 ## Layout
 
-| Path                     | What                                                            |
-| ------------------------ | --------------------------------------------------------------- |
-| `src/components/<name>/` | One folder per component: view + `defineComponent` + its test   |
-| `src/components/chart/`  | Shared chart palette, number formatting, scales and paths       |
-| `src/components/tone.ts` | Shared tone → theme color mapping                               |
-| `src/host.tsx`           | Host bridge context: doc id, send message, REST, open URL       |
-| `src/state.ts`           | Per-document backend state read/write (serialized updates)      |
-| `src/library.tsx`        | Assembles the components into the OpenUI library + `EXAMPLE`    |
-| `src/theme.ts`           | Display settings → CSS variables (whitelisted values only)      |
-| `src/directive.tsx`      | The `::openui` directive (fetch doc + settings, render)         |
-| `src/plugin.tsx`         | Desktop plugin entry                                            |
-| `server/hermes-openui/`  | Backend plugin (copy of `<HERMES_HOME>/plugins/hermes-openui/`) |
-| `skill/openui-cards/`    | Agent skill; `references/openui-lang.md` is generated           |
+| Path                     | What                                                                                                   |
+| ------------------------ | ------------------------------------------------------------------------------------------------------ |
+| `src/components/<name>/` | One folder per component: view + `defineComponent` + its test                                          |
+| `src/components/chart/`  | Shared chart palette, number formatting, scales and paths                                              |
+| `src/components/tone.ts` | Shared tone → theme color mapping                                                                      |
+| `src/host.tsx`           | Host bridge context: doc id, send message, REST, open URL                                              |
+| `src/state.ts`           | Per-document backend state read/write (serialized updates)                                             |
+| `src/library.tsx`        | Assembles the components into the OpenUI library + `EXAMPLE`                                           |
+| `src/theme.ts`           | Display settings → CSS variables (whitelisted values only)                                             |
+| `src/directive.tsx`      | The `::openui` directive (fetch doc + settings, render)                                                |
+| `src/plugin.tsx`         | Desktop plugin entry                                                                                   |
+| `hermes-openui/`         | Plugin folder (backend + `desktop/plugin.js` bundle), copied to `<HERMES_HOME>/plugins/hermes-openui/` |
+| `skill/openui-cards/`    | Agent skill; `references/openui-lang.md` is generated                                                  |
 
 ## Components
 
@@ -96,7 +96,7 @@ The bundle may only import `react`, `react/jsx-runtime` and `@hermes/plugin-sdk`
 ## Install on the server
 
 ```sh
-cp -r server/hermes-openui      "$HERMES_HOME/plugins/"
+cp -r hermes-openui      "$HERMES_HOME/plugins/"
 cp -r skill/openui-cards        "$HERMES_HOME/skills/productivity/"
 (cd "$HERMES_HOME/plugins/hermes-openui/validator" && npm ci --ignore-scripts || npm install --ignore-scripts)
 hermes plugins enable hermes-openui
@@ -104,12 +104,12 @@ hermes plugins enable hermes-openui
 
 The agent checks each program with `node <plugin>/validator/validate.mjs <doc-id>` (unknown components,
 wrong values, undefined or unreachable names) and fixes it before showing it. `bun run prompt` regenerates
-the validator's schema whenever components change: copy `server/hermes-openui/validator/` again.
+the validator's schema whenever components change: copy `hermes-openui/validator/` again.
 
 Then restart **both** the dashboard and the gateway: the backend router is mounted in each process,
 and the desktop app talks to the gateway's copy.
 
-Backend tests: `PYTHONPATH=/opt/hermes /opt/hermes/.venv/bin/python3 -m unittest discover -s server/hermes-openui/tests`.
+Backend tests: `PYTHONPATH=/opt/hermes /opt/hermes/.venv/bin/python3 -m unittest discover -s hermes-openui/tests`.
 
 ## Adding a component
 

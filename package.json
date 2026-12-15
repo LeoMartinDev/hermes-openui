@@ -5,10 +5,10 @@
   "type": "module",
   "scripts": {
     "verify": "bun fmt --check && bun lint && bun check && bun test",
-    "build": "bun build src/plugin.tsx --outfile=dist/plugin.js --target=browser --production -e react -e 'react/*' -e @hermes/plugin-sdk",
+    "build": "bun scripts/build.ts",
     "check:imports": "bun scripts/check-imports.ts",
-    "prompt": "bun scripts/gen-prompt.ts && bun scripts/gen-validator.ts && bun fmt skill server/hermes-openui/validator",
-    "deploy": "mkdir -p ~/.hermes/desktop-plugins/hermes-openui && cp dist/plugin.js ~/.hermes/desktop-plugins/hermes-openui/plugin.js",
+    "prompt": "bun scripts/gen-prompt.ts && bun scripts/gen-validator.ts && bun fmt hermes-openui/skills hermes-openui/validator/schema.json",
+    "deploy": "mkdir -p ~/.hermes/desktop-plugins/hermes-openui && cp hermes-openui/desktop/plugin.js ~/.hermes/desktop-plugins/hermes-openui/plugin.js",
     "ship": "bun run verify && bun run build && bun run check:imports && bun run deploy"
   },
   "dependencies": {

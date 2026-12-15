@@ -1,6 +1,7 @@
+import { t } from "./i18n";
 import { useRef, useState } from "react";
 
-export const SEND_ERROR = "Impossible d'envoyer : ouvre ce chat puis réessaie.";
+export const SEND_ERROR = t.sendError;
 
 export function useSendOnce(send: (text: string) => boolean) {
   const [state, setState] = useState({ locked: false, failed: false });

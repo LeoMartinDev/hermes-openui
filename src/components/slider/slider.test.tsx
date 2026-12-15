@@ -1,14 +1,14 @@
 import { expect, test } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { formatFrenchNumber, formatWithUnit } from "../../format";
+import { formatWithUnit } from "../../format";
+
+const plain = (value: string) => value.replace(/[\u00a0\u202f]/g, " ");
 import { SliderView } from "./slider";
 
-test("formats numbers the French way", () => {
-  expect(formatFrenchNumber(1500)).toBe("1 500");
-  expect(formatFrenchNumber(1234.5)).toBe("1 234,5");
-  expect(formatFrenchNumber(-1000)).toBe("-1 000");
-  expect(formatFrenchNumber(0)).toBe("0");
-  expect(formatWithUnit(1500, "€")).toBe("1 500 €");
+test("formats numbers in the app locale (French in tests)", () => {
+  expect(plain(formatWithUnit(1500, "€"))).toBe("1 500 €");
+  expect(plain(formatWithUnit(1234.5))).toBe("1 234,5");
+  expect(plain(formatWithUnit(-1000))).toBe("-1 000");
   expect(formatWithUnit(20, "%")).toBe("20 %");
 });
 
@@ -26,7 +26,7 @@ test("renders a range input with the current value and unit", () => {
   );
   expect(html).toContain('type="range"');
   expect(html).toContain("Budget");
-  expect(html).toContain("1 500 €");
+  expect(html).toContain("1\u202f500 €");
   expect(html).toContain('min="200"');
   expect(html).toContain('max="3000"');
   expect(html).toContain('step="100"');
@@ -46,5 +46,5 @@ test("read-only mode shows the formatted value", () => {
     />,
   );
   expect(html).not.toContain("<input");
-  expect(html).toContain("1 600 €");
+  expect(html).toContain("1\u202f600 €");
 });

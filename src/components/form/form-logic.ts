@@ -1,3 +1,4 @@
+import { t } from "../../i18n";
 import { formatWithUnit, sliderDefaultValue } from "../../format";
 import { isRecord } from "../../state";
 
@@ -17,7 +18,7 @@ export interface FormField {
   unit?: string;
 }
 
-export const REQUIRED_MESSAGE = "Ce champ est obligatoire.";
+export const REQUIRED_MESSAGE = t.required;
 
 function isFieldKind(value: string): value is FormFieldKind {
   return (FIELD_KINDS as readonly string[]).includes(value);

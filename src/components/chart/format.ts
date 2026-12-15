@@ -1,8 +1,10 @@
-const decimal = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 2 });
-const compact = new Intl.NumberFormat("fr-FR", {
+import { LOCALE } from "../../i18n";
+
+const decimal = new Intl.NumberFormat(LOCALE, { maximumFractionDigits: 2 });
+const compact = new Intl.NumberFormat(LOCALE, {
   maximumFractionDigits: 1,
 });
-const percent = new Intl.NumberFormat("fr-FR", {
+const percent = new Intl.NumberFormat(LOCALE, {
   style: "percent",
   maximumFractionDigits: 1,
 });

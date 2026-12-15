@@ -8,6 +8,7 @@ import { Renderer } from "@openuidev/react-lang";
 import { type CSSProperties, useMemo } from "react";
 import { isValidDocId } from "./doc-id";
 import { type Host, HostContext } from "./host";
+import { t } from "./i18n";
 import { library } from "./library";
 import { type Settings, settingsToVars } from "./theme";
 
@@ -59,11 +60,9 @@ export function makeDirective(ctx: PluginContext) {
       [id, sessionId],
     );
 
-    if (!valid)
-      return <Note text="OpenUI : identifiant de document invalide." />;
-    if (doc.isPending) return <Note text="Chargement de l’interface…" />;
-    if (doc.isError || !doc.data)
-      return <Note text={`OpenUI : document « ${id} » introuvable.`} />;
+    if (!valid) return <Note text={t.invalidId} />;
+    if (doc.isPending) return <Note text={t.loading} />;
+    if (doc.isError || !doc.data) return <Note text={t.notFound(id)} />;
 
     return (
       <div

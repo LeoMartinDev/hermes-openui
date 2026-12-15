@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { z } from "zod/v4";
 import { createDebouncer, type Debouncer } from "../../debounce";
 import { useHost } from "../../host";
+import { t } from "../../i18n";
 import {
   fetchState,
   isBooleanRecord,
@@ -105,7 +106,7 @@ export function ChecklistView({
           >
             <span
               role="img"
-              aria-label={item.done ? "fait" : "à faire"}
+              aria-label={item.done ? t.done : t.todo}
               style={{
                 flex: "none",
                 width: 16,
