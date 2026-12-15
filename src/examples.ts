@@ -36,4 +36,13 @@ name = Text("Aqara Door and Window Sensor", "title")
 facts = KeyValue([{label: "Protocole", value: "Zigbee 3.0"}, {label: "Pile", value: "CR1632"}, {label: "Prix", value: "18 €"}])
 source = Link("Fiche sur aqara.com", "https://www.aqara.com")`;
 
-export const EXAMPLES = [MAILS, FIGURES, LIST, SHEET];
+export const INTERACTIVE = `root = Stack([title, form, follow])
+title = Heading("Préparer un voyage", "Quelques détails pour construire un itinéraire")
+form = Form("trip", "Ton voyage", [dest, duration, budget, interests], "Proposer")
+dest = Input("destination", "Destination", "Lyon, Lisbonne…", true)
+duration = Select("duration", "Durée", ["Week-end", "1 semaine", "2 semaines"], true)
+budget = Slider("budget", "Budget", 200, 3000, 100, "€")
+interests = Choice("interests", "Centres d'intérêt", ["Culture", "Gastronomie", "Nature", "Vie nocturne"], true)
+follow = FollowUps(["Plutôt économique", "Avec des enfants", "Sans voiture"])`;
+
+export const EXAMPLES = [MAILS, FIGURES, LIST, SHEET, INTERACTIVE];

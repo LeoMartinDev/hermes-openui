@@ -1,5 +1,6 @@
 import { defineComponent } from "@openuidev/react-lang";
 import { z } from "zod/v4";
+import { useHost } from "../../host";
 
 // Only http(s) links become clickable: the URL comes from the model.
 export function safeUrl(url: string): string | null {
@@ -14,6 +15,7 @@ export function safeUrl(url: string): string | null {
 }
 
 export function LinkView({ label, url }: { label: string; url: string }) {
+  const host = useHost();
   const href = safeUrl(url);
   if (!href)
     return (
@@ -26,6 +28,10 @@ export function LinkView({ label, url }: { label: string; url: string }) {
       href={href}
       target="_blank"
       rel="noreferrer noopener"
+      onClick={(event) => {
+        event.preventDefault();
+        host.openUrl(href);
+      }}
       style={{
         fontSize: "0.875rem",
         color: "var(--houi-accent, var(--ui-accent))",
