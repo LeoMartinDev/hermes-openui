@@ -55,6 +55,18 @@ KeyValue(pairs: {label: string, value: string | number}[]) — Facts as label/va
 - Stat change keeps its sign (+2,4 % / -1,1 %); never add arrows or colors yourself.
 - Format numbers the French way: 1 250 €, 3,2 %.
 
+### Charts
+
+LineChart(labels: string[], series: {name: string, values: number[]}[], area?: boolean) — One or more lines over shared x labels (months, days). Values are plain numbers: put the unit in the Heading or the series name. area fills under the lines.
+BarChart(labels: string[], series: {name: string, values: number[]}[], stacked?: boolean) — Vertical bars per label; grouped by default, stacked with stacked: true. Negative values go below the zero axis. Values are plain numbers.
+BarList(items: {label: string, value: number, note?: string}[]) — Ranked horizontal bars: label left, value (or note) right, bar length proportional to the largest value. Keeps the order as given.
+DonutChart(items: {label: string, value: number}[], center?: string) — Ring of shares with a legend in %. center is optional text in the hole (a total). Values are plain numbers.
+Sparkline(values: number[], tone?: "danger" | "warning" | "info" | "success" | "neutral") — Tiny line (about 24 px high, full width) for a trend inside a Card under a Stat. Default color follows the trend: up success, down danger, flat neutral.
+
+- LineChart: trend over time; BarChart: compare categories; BarList: ranked items; DonutChart: shares of a total.
+- Values are plain numbers, put the unit in the Heading or series name.
+- Sparkline goes inside a Card under a Stat.
+
 ## Hoisting & Streaming (CRITICAL)
 
 openui-lang supports hoisting: a reference can be used BEFORE it is defined. The parser resolves all references after the full input is parsed.
@@ -106,6 +118,18 @@ name = Text("Aqara Door and Window Sensor", "title")
 facts = KeyValue([{label: "Protocole", value: "Zigbee 3.0"}, {label: "Pile", value: "CR1632"}, {label: "Prix", value: "18 €"}])
 source = Link("Fiche sur aqara.com", "https://www.aqara.com")
 
+root = Stack([title, figures, revenue, mix])
+title = Heading("Revenus 2026", "6 derniers mois, en euros")
+figures = Grid([subs, services], 2)
+subs = Card([subsStat, subsSpark])
+subsStat = Stat("Abonnements", "12 480 €", "+8,2 % sur 6 mois")
+subsSpark = Sparkline([9200, 9800, 10400, 11100, 11800, 12480])
+services = Card([servStat, servSpark])
+servStat = Stat("Prestations", "6 300 €", "-3,1 % sur 6 mois")
+servSpark = Sparkline([7400, 7200, 6900, 6800, 6500, 6300])
+revenue = LineChart(["juin", "juil.", "août", "sept.", "oct.", "nov."], [{name: "Abonnements (€)", values: [9200, 9800, 10400, 11100, 11800, 12480]}, {name: "Prestations (€)", values: [7400, 7200, 6900, 6800, 6500, 6300]}])
+mix = DonutChart([{label: "Abonnements", value: 12480}, {label: "Prestations", value: 6300}, {label: "Formations", value: 2100}], "20 880 €")
+
 ## Important Rules
 
 - Choose components that best represent the content (tables for comparisons, charts for trends, forms for input, etc.)
@@ -119,4 +143,4 @@ Before finishing, walk your output and verify:
 
 - Write the program in the .oui file, never in the chat message.
 - User-facing text in French.
-- There are no charts, forms or buttons: show trends with Stat, comparisons with Table.
+- There are no forms or buttons: show figures with Stat and Charts, comparisons with Table.

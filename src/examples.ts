@@ -36,4 +36,16 @@ name = Text("Aqara Door and Window Sensor", "title")
 facts = KeyValue([{label: "Protocole", value: "Zigbee 3.0"}, {label: "Pile", value: "CR1632"}, {label: "Prix", value: "18 €"}])
 source = Link("Fiche sur aqara.com", "https://www.aqara.com")`;
 
-export const EXAMPLES = [MAILS, FIGURES, LIST, SHEET];
+export const CHARTS = `root = Stack([title, figures, revenue, mix])
+title = Heading("Revenus 2026", "6 derniers mois, en euros")
+figures = Grid([subs, services], 2)
+subs = Card([subsStat, subsSpark])
+subsStat = Stat("Abonnements", "12 480 €", "+8,2 % sur 6 mois")
+subsSpark = Sparkline([9200, 9800, 10400, 11100, 11800, 12480])
+services = Card([servStat, servSpark])
+servStat = Stat("Prestations", "6 300 €", "-3,1 % sur 6 mois")
+servSpark = Sparkline([7400, 7200, 6900, 6800, 6500, 6300])
+revenue = LineChart(["juin", "juil.", "août", "sept.", "oct.", "nov."], [{name: "Abonnements (€)", values: [9200, 9800, 10400, 11100, 11800, 12480]}, {name: "Prestations (€)", values: [7400, 7200, 6900, 6800, 6500, 6300]}])
+mix = DonutChart([{label: "Abonnements", value: 12480}, {label: "Prestations", value: 6300}, {label: "Formations", value: 2100}], "20 880 €")`;
+
+export const EXAMPLES = [MAILS, FIGURES, LIST, SHEET, CHARTS];

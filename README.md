@@ -19,6 +19,7 @@ Directives are one line, max 2048 chars and cannot contain braces, hence the fil
 | Path                     | What                                                            |
 | ------------------------ | --------------------------------------------------------------- |
 | `src/components/<name>/` | One folder per component: view + `defineComponent` + its test   |
+| `src/components/chart/`  | Shared chart palette, number formatting, scales and paths       |
 | `src/components/tone.ts` | Shared tone → theme color mapping                               |
 | `src/library.tsx`        | Assembles the components into the OpenUI library + `EXAMPLE`    |
 | `src/theme.ts`           | Display settings → CSS variables (whitelisted values only)      |
@@ -34,11 +35,13 @@ Atoms the agent composes freely, plus data blocks that atoms cannot express:
 - Layout: `Stack` (root), `Row`, `Grid`, `Card`, `Collapsible`, `Separator`
 - Content: `Heading`, `Text`, `Badge`, `Link`, `Callout`
 - Data: `Stat`, `Table`, `Checklist`, `KeyValue`
+- Charts: `LineChart`, `BarChart`, `BarList`, `DonutChart`, `Sparkline` (hand-written SVG,
+  theme colors only, no chart dependency)
 
 Containers take `Block[]` (any component, see `src/components/block.ts`). Variants are closed and colors
 only come from the app's theme variables (`--ui-*`), so the agent cannot leave the theme. Recipes in
-`src/examples.ts` (mails, figures, list, product sheet) go into the generated prompt; tests check that
-each one parses and renders.
+`src/examples.ts` (mails, figures, list, product sheet, charts) go into the generated prompt; tests check
+that each one parses and renders.
 
 ## Display settings
 
