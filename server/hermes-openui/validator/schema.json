@@ -18,7 +18,12 @@
       "Stat": { "$ref": "#/$defs/Stat" },
       "Table": { "$ref": "#/$defs/Table" },
       "Checklist": { "$ref": "#/$defs/Checklist" },
-      "KeyValue": { "$ref": "#/$defs/KeyValue" }
+      "KeyValue": { "$ref": "#/$defs/KeyValue" },
+      "LineChart": { "$ref": "#/$defs/LineChart" },
+      "BarChart": { "$ref": "#/$defs/BarChart" },
+      "BarList": { "$ref": "#/$defs/BarList" },
+      "DonutChart": { "$ref": "#/$defs/DonutChart" },
+      "Sparkline": { "$ref": "#/$defs/Sparkline" }
     },
     "required": [
       "Stack",
@@ -35,7 +40,12 @@
       "Stat",
       "Table",
       "Checklist",
-      "KeyValue"
+      "KeyValue",
+      "LineChart",
+      "BarChart",
+      "BarList",
+      "DonutChart",
+      "Sparkline"
     ],
     "additionalProperties": false,
     "$defs": {
@@ -66,7 +76,12 @@
           { "$ref": "#/$defs/Stat" },
           { "$ref": "#/$defs/Table" },
           { "$ref": "#/$defs/Checklist" },
-          { "$ref": "#/$defs/KeyValue" }
+          { "$ref": "#/$defs/KeyValue" },
+          { "$ref": "#/$defs/LineChart" },
+          { "$ref": "#/$defs/BarChart" },
+          { "$ref": "#/$defs/BarList" },
+          { "$ref": "#/$defs/DonutChart" },
+          { "$ref": "#/$defs/Sparkline" }
         ]
       },
       "Row": {
@@ -246,6 +261,105 @@
         "required": ["pairs"],
         "additionalProperties": false,
         "description": "Facts as label/value pairs (a device, a product, a token)."
+      },
+      "LineChart": {
+        "type": "object",
+        "properties": {
+          "labels": { "type": "array", "items": { "type": "string" } },
+          "series": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": { "type": "string" },
+                "values": { "type": "array", "items": { "type": "number" } }
+              },
+              "required": ["name", "values"],
+              "additionalProperties": false
+            }
+          },
+          "area": { "type": "boolean" }
+        },
+        "required": ["labels", "series"],
+        "additionalProperties": false,
+        "description": "One or more lines over shared x labels (months, days). Values are plain numbers: put the unit in the Heading or the series name. area fills under the lines."
+      },
+      "BarChart": {
+        "type": "object",
+        "properties": {
+          "labels": { "type": "array", "items": { "type": "string" } },
+          "series": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": { "type": "string" },
+                "values": { "type": "array", "items": { "type": "number" } }
+              },
+              "required": ["name", "values"],
+              "additionalProperties": false
+            }
+          },
+          "stacked": { "type": "boolean" }
+        },
+        "required": ["labels", "series"],
+        "additionalProperties": false,
+        "description": "Vertical bars per label; grouped by default, stacked with stacked: true. Negative values go below the zero axis. Values are plain numbers."
+      },
+      "BarList": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": { "type": "string" },
+                "value": { "type": "number" },
+                "note": { "type": "string" }
+              },
+              "required": ["label", "value"],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": ["items"],
+        "additionalProperties": false,
+        "description": "Ranked horizontal bars: label left, value (or note) right, bar length proportional to the largest value. Keeps the order as given."
+      },
+      "DonutChart": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": { "type": "string" },
+                "value": { "type": "number" }
+              },
+              "required": ["label", "value"],
+              "additionalProperties": false
+            }
+          },
+          "center": { "type": "string" }
+        },
+        "required": ["items"],
+        "additionalProperties": false,
+        "description": "Ring of shares with a legend in %. center is optional text in the hole (a total). Values are plain numbers."
+      },
+      "Sparkline": {
+        "type": "object",
+        "properties": {
+          "values": { "type": "array", "items": { "type": "number" } },
+          "tone": {
+            "type": "string",
+            "enum": ["danger", "warning", "info", "success", "neutral"]
+          }
+        },
+        "required": ["values"],
+        "additionalProperties": false,
+        "description": "Tiny line (about 24 px high, full width) for a trend inside a Card under a Stat. Default color follows the trend: up success, down danger, flat neutral."
       }
     }
   }
