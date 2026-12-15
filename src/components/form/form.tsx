@@ -84,13 +84,15 @@ export function FormView({
           alignSelf: "flex-start",
           padding: "6px 12px",
           borderRadius: "var(--houi-radius, 10px)",
-          border: "none",
-          background: "var(--houi-accent, var(--ui-accent))",
+          // Tinted like Button: the accent stays readable on its own tint in light and dark mode.
+          border: "1px solid var(--houi-accent, var(--ui-accent))",
+          background:
+            "color-mix(in srgb, var(--houi-accent, var(--ui-accent)) 14%, transparent)",
           font: "inherit",
           fontSize: "0.875rem",
           fontWeight: 500,
           lineHeight: 1.3,
-          color: "var(--ui-bg-primary, var(--ui-text-primary))",
+          color: "var(--houi-accent, var(--ui-accent))",
           cursor: locked ? "default" : "pointer",
           opacity: locked ? 0.55 : 1,
         }}

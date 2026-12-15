@@ -115,12 +115,12 @@ export function ChecklistView({
                 placeItems: "center",
                 fontSize: 11,
                 lineHeight: 1,
-                color: "var(--ui-bg-primary, var(--ui-text-primary))",
+                color: "var(--houi-accent, var(--ui-accent))",
                 border: item.done
-                  ? "none"
+                  ? "1.5px solid var(--houi-accent, var(--ui-accent))"
                   : "1.5px solid var(--ui-stroke-primary, var(--ui-text-tertiary))",
                 background: item.done
-                  ? "var(--houi-accent, var(--ui-accent))"
+                  ? "color-mix(in srgb, var(--houi-accent, var(--ui-accent)) 18%, transparent)"
                   : "transparent",
               }}
             >
