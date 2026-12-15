@@ -64,8 +64,13 @@ The bundle may only import `react`, `react/jsx-runtime` and `@hermes/plugin-sdk`
 ```sh
 cp -r server/hermes-openui      "$HERMES_HOME/plugins/"
 cp -r skill/openui-cards        "$HERMES_HOME/skills/productivity/"
+(cd "$HERMES_HOME/plugins/hermes-openui/validator" && npm ci --ignore-scripts || npm install --ignore-scripts)
 hermes plugins enable hermes-openui
 ```
+
+The agent checks each program with `node <plugin>/validator/validate.mjs <doc-id>` (unknown components,
+wrong values, undefined or unreachable names) and fixes it before showing it. `bun run prompt` regenerates
+the validator's schema whenever components change: copy `server/hermes-openui/validator/` again.
 
 Then restart **both** the dashboard and the gateway: the backend router is mounted in each process,
 and the desktop app talks to the gateway's copy.

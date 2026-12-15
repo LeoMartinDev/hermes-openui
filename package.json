@@ -7,11 +7,12 @@
     "verify": "bun fmt --check && bun lint && bun check && bun test",
     "build": "bun build src/plugin.tsx --outfile=dist/plugin.js --target=browser --production -e react -e 'react/*' -e @hermes/plugin-sdk",
     "check:imports": "bun scripts/check-imports.ts",
-    "prompt": "bun scripts/gen-prompt.ts && bun fmt skill",
+    "prompt": "bun scripts/gen-prompt.ts && bun scripts/gen-validator.ts && bun fmt skill",
     "deploy": "mkdir -p ~/.hermes/desktop-plugins/hermes-openui && cp dist/plugin.js ~/.hermes/desktop-plugins/hermes-openui/plugin.js",
     "ship": "bun run verify && bun run build && bun run check:imports && bun run deploy"
   },
   "dependencies": {
+    "@openuidev/lang-core": "1.3.0",
     "@openuidev/react-lang": "1.3.0",
     "zod": "^4.1.0"
   },

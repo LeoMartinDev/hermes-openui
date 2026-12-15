@@ -1,0 +1,252 @@
+{
+  "root": "Stack",
+  "schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "Stack": { "$ref": "#/$defs/Stack" },
+      "Row": { "$ref": "#/$defs/Row" },
+      "Grid": { "$ref": "#/$defs/Grid" },
+      "Card": { "$ref": "#/$defs/Card" },
+      "Collapsible": { "$ref": "#/$defs/Collapsible" },
+      "Separator": { "$ref": "#/$defs/Separator" },
+      "Heading": { "$ref": "#/$defs/Heading" },
+      "Text": { "$ref": "#/$defs/Text" },
+      "Badge": { "$ref": "#/$defs/Badge" },
+      "Link": { "$ref": "#/$defs/Link" },
+      "Callout": { "$ref": "#/$defs/Callout" },
+      "Stat": { "$ref": "#/$defs/Stat" },
+      "Table": { "$ref": "#/$defs/Table" },
+      "Checklist": { "$ref": "#/$defs/Checklist" },
+      "KeyValue": { "$ref": "#/$defs/KeyValue" }
+    },
+    "required": [
+      "Stack",
+      "Row",
+      "Grid",
+      "Card",
+      "Collapsible",
+      "Separator",
+      "Heading",
+      "Text",
+      "Badge",
+      "Link",
+      "Callout",
+      "Stat",
+      "Table",
+      "Checklist",
+      "KeyValue"
+    ],
+    "additionalProperties": false,
+    "$defs": {
+      "Stack": {
+        "type": "object",
+        "properties": {
+          "children": { "$ref": "#/$defs/__schema0" },
+          "gap": { "type": "string", "enum": ["s", "m", "l"] }
+        },
+        "required": ["children"],
+        "additionalProperties": false,
+        "description": "Vertical column of blocks. The root of every answer; also groups blocks."
+      },
+      "__schema0": { "type": "array", "items": { "$ref": "#/$defs/Block" } },
+      "Block": {
+        "anyOf": [
+          { "$ref": "#/$defs/Stack" },
+          { "$ref": "#/$defs/Row" },
+          { "$ref": "#/$defs/Grid" },
+          { "$ref": "#/$defs/Card" },
+          { "$ref": "#/$defs/Collapsible" },
+          { "$ref": "#/$defs/Separator" },
+          { "$ref": "#/$defs/Heading" },
+          { "$ref": "#/$defs/Text" },
+          { "$ref": "#/$defs/Badge" },
+          { "$ref": "#/$defs/Link" },
+          { "$ref": "#/$defs/Callout" },
+          { "$ref": "#/$defs/Stat" },
+          { "$ref": "#/$defs/Table" },
+          { "$ref": "#/$defs/Checklist" },
+          { "$ref": "#/$defs/KeyValue" }
+        ]
+      },
+      "Row": {
+        "type": "object",
+        "properties": {
+          "children": { "$ref": "#/$defs/__schema0" },
+          "justify": { "type": "string", "enum": ["start", "between", "end"] }
+        },
+        "required": ["children"],
+        "additionalProperties": false,
+        "description": "Horizontal line of blocks, wraps on narrow screens. justify: start (default) | between (first left, last right) | end."
+      },
+      "Grid": {
+        "type": "object",
+        "properties": {
+          "children": { "$ref": "#/$defs/__schema0" },
+          "columns": { "type": "integer", "minimum": 1, "maximum": 4 }
+        },
+        "required": ["children"],
+        "additionalProperties": false,
+        "description": "Tiles of equal width, 1 to 4 columns (default 2). Typically a Card per tile."
+      },
+      "Card": {
+        "type": "object",
+        "properties": {
+          "children": { "$ref": "#/$defs/__schema0" },
+          "tone": {
+            "type": "string",
+            "enum": ["danger", "warning", "info", "success", "neutral"]
+          }
+        },
+        "required": ["children"],
+        "additionalProperties": false,
+        "description": "Framed group of blocks (one item: a mail, an event, a device…). A tone other than neutral adds a colored stripe on the left."
+      },
+      "Collapsible": {
+        "type": "object",
+        "properties": {
+          "title": { "type": "string" },
+          "children": { "$ref": "#/$defs/__schema0" },
+          "open": { "type": "boolean" }
+        },
+        "required": ["title", "children"],
+        "additionalProperties": false,
+        "description": "Section the user can fold/unfold, for details that would make the answer long. Closed unless open is true."
+      },
+      "Separator": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false,
+        "description": "Thin horizontal line between two parts of a Card or a Stack."
+      },
+      "Heading": {
+        "type": "object",
+        "properties": {
+          "title": { "type": "string" },
+          "subtitle": { "type": "string" }
+        },
+        "required": ["title"],
+        "additionalProperties": false,
+        "description": "Section title with an optional one-line subtitle (a count, a date range)."
+      },
+      "Text": {
+        "type": "object",
+        "properties": {
+          "text": { "type": "string" },
+          "variant": {
+            "type": "string",
+            "enum": ["body", "title", "strong", "muted", "small"]
+          }
+        },
+        "required": ["text"],
+        "additionalProperties": false,
+        "description": "Plain text (no markdown). variant: body (default) | title (item title) | strong (names) | muted (dates, metadata) | small."
+      },
+      "Badge": {
+        "type": "object",
+        "properties": {
+          "label": { "type": "string" },
+          "tone": {
+            "type": "string",
+            "enum": ["danger", "warning", "info", "success", "neutral"]
+          }
+        },
+        "required": ["label"],
+        "additionalProperties": false,
+        "description": "Short colored label (status, category). Put several in a Row."
+      },
+      "Link": {
+        "type": "object",
+        "properties": {
+          "label": { "type": "string" },
+          "url": { "type": "string" }
+        },
+        "required": ["label", "url"],
+        "additionalProperties": false,
+        "description": "Clickable link that opens in the browser (sources, articles, product pages)."
+      },
+      "Callout": {
+        "type": "object",
+        "properties": {
+          "tone": {
+            "type": "string",
+            "enum": ["danger", "warning", "info", "success", "neutral"]
+          },
+          "title": { "type": "string" },
+          "text": { "type": "string" }
+        },
+        "required": ["tone", "title"],
+        "additionalProperties": false,
+        "description": "Highlighted message: a warning, a tip, a conclusion."
+      },
+      "Stat": {
+        "type": "object",
+        "properties": {
+          "label": { "type": "string" },
+          "value": { "type": "string" },
+          "change": { "type": "string" }
+        },
+        "required": ["label", "value"],
+        "additionalProperties": false,
+        "description": "Key figure: label, value with its unit (\"61 250 €\"), optional signed change (\"+2,4 % sur 24 h\"). Arrow and color follow the sign."
+      },
+      "Table": {
+        "type": "object",
+        "properties": {
+          "columns": { "type": "array", "items": { "type": "string" } },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": { "type": ["string", "number"] }
+            }
+          }
+        },
+        "required": ["columns", "rows"],
+        "additionalProperties": false,
+        "description": "Rows and columns for comparisons and statements. Cells are strings or numbers; numeric columns align right automatically."
+      },
+      "Checklist": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": { "type": "string" },
+                "done": { "type": "boolean" },
+                "note": { "type": "string" }
+              },
+              "required": ["label"],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": ["items"],
+        "additionalProperties": false,
+        "description": "Items to do or buy. note shows on the right (quantity, price, date)."
+      },
+      "KeyValue": {
+        "type": "object",
+        "properties": {
+          "pairs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": { "type": "string" },
+                "value": { "type": ["string", "number"] }
+              },
+              "required": ["label", "value"],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": ["pairs"],
+        "additionalProperties": false,
+        "description": "Facts as label/value pairs (a device, a product, a token)."
+      }
+    }
+  }
+}

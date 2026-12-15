@@ -21,8 +21,9 @@ metadata:
 2. Compose the answer from the blocks. Start from the closest recipe (mails, figures, list, product sheet) and keep its structure so answers look the same from one day to the next.
 3. Pick an id: lowercase letters, digits and dashes, max 64 chars, new for every answer (e.g. `mails-2026-12-14-1930`).
 4. Write the program with `write_file` to `/opt/data/plugin-data/hermes-openui/docs/<id>.oui`. First line: `root = Stack([...])`.
-5. Reply with one short sentence of context, then on its own line: `::openui{id="<id>"}`
-6. Do not repeat the cards' content as text.
+5. Check it: `node /opt/data/plugins/hermes-openui/validator/validate.mjs <id>`. On `FAIL`, fix every listed problem and check again until it prints `OK`. Never send the directive for a file that fails.
+6. Reply with one short sentence of context, then on its own line: `::openui{id="<id>"}`
+7. Do not repeat the cards' content as text.
 
 ## Display settings
 
