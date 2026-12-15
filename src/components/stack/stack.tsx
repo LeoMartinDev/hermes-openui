@@ -1,23 +1,24 @@
 import { defineComponent } from "@openuidev/react-lang";
 import { z } from "zod/v4";
-import { Badge } from "../badge/badge";
-import { Heading } from "../heading/heading";
-import { MailCard } from "../mail-card/mail-card";
+import { Children } from "../block";
+
+const GAP = { s: "6px", m: "var(--houi-gap, 10px)", l: "18px" } as const;
 
 export const Stack = defineComponent({
   name: "Stack",
-  description: "Vertical list of blocks. The root of every answer.",
+  description:
+    "Vertical column of blocks. The root of every answer; also groups blocks.",
   props: z.object({
-    // Every block the agent may put in an answer: add new components here.
-    children: z.array(z.union([Heading.ref, MailCard.ref, Badge.ref])),
+    children: Children,
+    gap: z.enum(["s", "m", "l"]).optional(),
   }),
   component: ({ props, renderNode }) => (
     <div
       style={{
         display: "flex",
         flexDirection: "column",
-        gap: "var(--houi-gap, 10px)",
-        margin: "8px 0",
+        gap: GAP[props.gap ?? "m"],
+        minWidth: 0,
       }}
     >
       {renderNode(props.children)}

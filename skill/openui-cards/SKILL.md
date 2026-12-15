@@ -1,7 +1,7 @@
 ---
 name: openui-cards
 description: "Use when a desktop reply lists mails or items: show cards."
-version: 0.1.0
+version: 0.2.0
 metadata:
   hermes:
     tags: [openui, desktop, ui, cards, mail]
@@ -11,17 +11,18 @@ metadata:
 
 ## When to use
 
-- **Platform: desktop** (Hermes desktop app) and the answer lists several comparable items — emails first, even fictitious ones.
+- **Platform: desktop** (Hermes desktop app) and the answer lists several comparable items or figures — mails, prices, a shopping list, a comparison, a product sheet — even fictitious ones.
   Then the cards ARE the answer: do not write the list as text.
 - Never on Discord, Telegram or in cron jobs: answer in plain text there (the directive would show as raw text).
 
 ## How
 
-1. First time in a session: read `references/openui-lang.md` (components + example).
-2. Pick an id: lowercase letters, digits and dashes, max 64 chars, new for every answer (e.g. `mails-2026-12-14-1930`).
-3. Write the program with `write_file` to `/opt/data/plugin-data/hermes-openui/docs/<id>.oui`. First line: `root = Stack([...])`.
-4. Reply with one short sentence of context, then on its own line: `::openui{id="<id>"}`
-5. Do not repeat the cards' content as text.
+1. First time in a session: read `references/openui-lang.md` (blocks + recipes).
+2. Compose the answer from the blocks. Start from the closest recipe (mails, figures, list, product sheet) and keep its structure so answers look the same from one day to the next.
+3. Pick an id: lowercase letters, digits and dashes, max 64 chars, new for every answer (e.g. `mails-2026-12-14-1930`).
+4. Write the program with `write_file` to `/opt/data/plugin-data/hermes-openui/docs/<id>.oui`. First line: `root = Stack([...])`.
+5. Reply with one short sentence of context, then on its own line: `::openui{id="<id>"}`
+6. Do not repeat the cards' content as text.
 
 ## Display settings
 
@@ -37,5 +38,10 @@ Missing keys keep their default. Cards pick it up within 30 s.
 ## Pitfalls
 
 - Write the file **before** sending the directive, otherwise the card shows "document introuvable".
-- Only components listed in the reference render; anything else is silently dropped.
+- Only blocks listed in the reference render; anything else is silently dropped.
+- Arguments are positional: `Row([a, b], "between")`, never `justify: "between"`.
 - Nothing but `id="..."` inside the directive braces.
+
+## Maintenance
+
+Source of truth is Léo's repo `~/Documents/Perso/hermes-openui` (`skill/openui-cards/`). `references/openui-lang.md` is generated there by `bun run prompt` — never hand-edit it here; edit the repo, regenerate, copy both files back and check the hashes match.

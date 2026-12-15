@@ -53,7 +53,12 @@ export function makeDirective(ctx: PluginContext) {
       return <Note text={`OpenUI : document « ${id} » introuvable.`} />;
 
     return (
-      <div style={settingsToVars(settings.data) as CSSProperties}>
+      <div
+        style={{
+          ...(settingsToVars(settings.data) as CSSProperties),
+          margin: "8px 0",
+        }}
+      >
         <Renderer response={doc.data.source} library={library} />
       </div>
     );

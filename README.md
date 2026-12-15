@@ -29,8 +29,16 @@ Directives are one line, max 2048 chars and cannot contain braces, hence the fil
 
 ## Components
 
-`Stack` (root), `Heading`, `MailCard`, `Badge`. Colors only come from the app's theme variables
-(`--ui-*`), so light/dark and custom themes just work.
+Atoms the agent composes freely, plus data blocks that atoms cannot express:
+
+- Layout: `Stack` (root), `Row`, `Grid`, `Card`, `Collapsible`, `Separator`
+- Content: `Heading`, `Text`, `Badge`, `Link`, `Callout`
+- Data: `Stat`, `Table`, `Checklist`, `KeyValue`
+
+Containers take `Block[]` (any component, see `src/components/block.ts`). Variants are closed and colors
+only come from the app's theme variables (`--ui-*`), so the agent cannot leave the theme. Recipes in
+`src/examples.ts` (mails, figures, list, product sheet) go into the generated prompt; tests check that
+each one parses and renders.
 
 ## Display settings
 

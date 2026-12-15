@@ -1,6 +1,6 @@
 import { defineComponent } from "@openuidev/react-lang";
 import { z } from "zod/v4";
-import { TONE_COLOR, type Tone } from "../tone";
+import { TONE_COLOR, type Tone, tint, toneSchema } from "../tone";
 
 export function Pill({
   label,
@@ -17,8 +17,9 @@ export function Pill({
         borderRadius: 999,
         fontSize: "0.75rem",
         fontWeight: 500,
+        whiteSpace: "nowrap",
         color,
-        background: `color-mix(in srgb, ${color} 14%, transparent)`,
+        background: tint(color),
       }}
     >
       {label}
@@ -28,11 +29,7 @@ export function Pill({
 
 export const Badge = defineComponent({
   name: "Badge",
-  description:
-    "Short colored label. tone: high = urgent, medium = to handle, low = informational, neutral = plain tag.",
-  props: z.object({
-    label: z.string(),
-    tone: z.enum(["high", "medium", "low", "neutral"]).optional(),
-  }),
+  description: "Short colored label (status, category). Put several in a Row.",
+  props: z.object({ label: z.string(), tone: toneSchema.optional() }),
   component: ({ props }) => <Pill {...props} />,
 });

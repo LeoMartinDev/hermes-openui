@@ -1,0 +1,39 @@
+// Recipes: compositions the agent copies. They go into the generated prompt and
+// tests check that each one parses and renders.
+
+export const MAILS = `root = Stack([title, m1, m2])
+title = Heading("Mails importants", "2 mails, 1 à traiter")
+m1 = Card([m1top, m1subject, m1summary, m1tags], "danger")
+m1top = Row([Text("Impots.gouv", "strong"), Text("12 déc.", "muted")], "between")
+m1subject = Text("Avis de taxe foncière", "title")
+m1summary = Text("Payer 812 € avant le 15 décembre.")
+m1tags = Row([Badge("Urgent", "danger"), Badge("Facture")])
+m2 = Card([m2top, m2subject, m2summary, m2tags], "info")
+m2top = Row([Text("SNCF Connect", "strong"), Text("11 déc.", "muted")], "between")
+m2subject = Text("Votre billet Lyon → Paris", "title")
+m2summary = Text("Billet du 20 décembre, rien à faire.")
+m2tags = Row([Badge("Info", "info"), Badge("Voyage")])`;
+
+export const FIGURES = `root = Stack([title, tiles, alert])
+title = Heading("Crypto", "Prix à 9 h, variation sur 24 h")
+tiles = Grid([btc, eth, sol], 3)
+btc = Card([Stat("Bitcoin", "61 250 €", "+2,4 %")])
+eth = Card([Stat("Ethereum", "2 310 €", "-1,1 %")])
+sol = Card([Stat("Solana", "142 €", "0 %")])
+alert = Callout("warning", "Ethereum recule", "-6 % sur 7 jours, sous sa moyenne du mois.")`;
+
+export const LIST = `root = Stack([title, card, more])
+title = Heading("Liste d'achat appart", "3 articles, 1 acheté")
+card = Card([Checklist(items)])
+items = [{label: "Passerelle Zigbee", done: true, note: "35 €"}, {label: "Prises Zigbee", note: "4 × 12 €"}, {label: "Capteur de porte", note: "18 €"}]
+more = Collapsible("Comparatif des passerelles", [table])
+table = Table(["Modèle", "Prix", "Portée"], [["SONOFF ZBDongle-E", "35 €", "Bonne"], ["ConBee III", "45 €", "Très bonne"]])`;
+
+export const SHEET = `root = Stack([title, card])
+title = Heading("Capteur de porte", "Fiche produit")
+card = Card([name, facts, Separator(), source])
+name = Text("Aqara Door and Window Sensor", "title")
+facts = KeyValue([{label: "Protocole", value: "Zigbee 3.0"}, {label: "Pile", value: "CR1632"}, {label: "Prix", value: "18 €"}])
+source = Link("Fiche sur aqara.com", "https://www.aqara.com")`;
+
+export const EXAMPLES = [MAILS, FIGURES, LIST, SHEET];
