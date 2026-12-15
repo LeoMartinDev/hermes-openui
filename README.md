@@ -21,6 +21,8 @@ Directives are one line, max 2048 chars and cannot contain braces, hence the fil
 | `src/components/<name>/` | One folder per component: view + `defineComponent` + its test   |
 | `src/components/chart/`  | Shared chart palette, number formatting, scales and paths       |
 | `src/components/tone.ts` | Shared tone → theme color mapping                               |
+| `src/host.tsx`           | Host bridge context: doc id, send message, REST, open URL       |
+| `src/state.ts`           | Per-document backend state read/write (serialized updates)      |
 | `src/library.tsx`        | Assembles the components into the OpenUI library + `EXAMPLE`    |
 | `src/theme.ts`           | Display settings → CSS variables (whitelisted values only)      |
 | `src/directive.tsx`      | The `::openui` directive (fetch doc + settings, render)         |
@@ -37,11 +39,40 @@ Atoms the agent composes freely, plus data blocks that atoms cannot express:
 - Data: `Stat`, `Table`, `Checklist`, `KeyValue`
 - Charts: `LineChart`, `BarChart`, `BarList`, `DonutChart`, `Sparkline` (hand-written SVG,
   theme colors only, no chart dependency)
+- Interactive: `FollowUps`, `Button`, `Form` (`Input`, `Select`, `Choice`, `Slider`)
 
 Containers take `Block[]` (any component, see `src/components/block.ts`). Variants are closed and colors
 only come from the app's theme variables (`--ui-*`), so the agent cannot leave the theme. Recipes in
-`src/examples.ts` (mails, figures, list, product sheet, charts) go into the generated prompt; tests check
-that each one parses and renders.
+`src/examples.ts` (mails, figures, list, product sheet, charts, interactive trip form) go into the
+generated prompt; tests check that each one parses and renders.
+
+## Interactivity
+
+Components talk to Hermes through `HostContext` (`src/host.tsx`): `send(text)` submits a message as if the
+user typed it, `rest` calls this plugin's backend, `openUrl` opens the OS browser and `docId` scopes
+persistent state. Without a provider (tests) components degrade gracefully.
+
+- `FollowUps` and `Button` send their text/message through `send`; after one click their buttons are
+  disabled to prevent double sends, and a failed send shows a muted error line.
+- `Checklist` ticks are optimistic and saved after a 300 ms debounce, keyed by item label under
+  `checklist:<id>` (`id` defaults to `checklist`). The agent's `done` values are the initial state until
+  the user ticks something.
+- `Form` renders its `Input`/`Select`/`Choice`/`Slider` fields and submits ONE message
+  `"<title>\n- <label>: <value>\n- …"` (empty optional fields are skipped), then locks itself and shows
+  the values read-only. Required fields block submit with an inline message. Submitted values are stored
+  under `form:<name>` so a reopened chat shows the form as sent.
+- `Link` keeps its `href` (http(s) only) and calls `openUrl` on click instead of opening a new tab.
+
+## Backend routes
+
+- `GET /api/plugins/hermes-openui/doc/<id>` — OpenUI Lang source.
+- `GET /api/plugins/hermes-openui/state/<id>` — JSON state object for the document, `{}` if missing or
+  invalid.
+- `PUT /api/plugins/hermes-openui/state/<id>` — replaces the state object (400 for non-objects or invalid
+  ids, 413 above 64 KB); written atomically to
+  `<HERMES_HOME>/plugin-data/hermes-openui/state/<id>.json`.
+- `GET /api/plugins/hermes-openui/settings` — display settings.
+- `GET /api/plugins/hermes-openui/health` — health check.
 
 ## Display settings
 
@@ -84,5 +115,5 @@ Backend tests: `PYTHONPATH=/opt/hermes /opt/hermes/.venv/bin/python3 -m unittest
 
 1. New folder `src/components/<name>/` with `<name>.tsx` (pure view + `defineComponent`) and
    `<name>.test.tsx` (render test, no hardcoded colors).
-2. Register it in `src/library.tsx` (components + a group) and in `Stack`'s children union.
+2. Register it in `src/library.tsx` (components + a group).
 3. `bun run prompt`, copy the skill to the server, `bun run ship`.

@@ -48,4 +48,13 @@ servSpark = Sparkline([7400, 7200, 6900, 6800, 6500, 6300])
 revenue = LineChart(["juin", "juil.", "août", "sept.", "oct.", "nov."], [{name: "Abonnements (€)", values: [9200, 9800, 10400, 11100, 11800, 12480]}, {name: "Prestations (€)", values: [7400, 7200, 6900, 6800, 6500, 6300]}])
 mix = DonutChart([{label: "Abonnements", value: 12480}, {label: "Prestations", value: 6300}, {label: "Formations", value: 2100}], "20 880 €")`;
 
-export const EXAMPLES = [MAILS, FIGURES, LIST, SHEET, CHARTS];
+export const INTERACTIVE = `root = Stack([title, form, follow])
+title = Heading("Préparer un voyage", "Quelques détails pour construire un itinéraire")
+form = Form("trip", "Ton voyage", [dest, duration, budget, interests], "Proposer")
+dest = Input("destination", "Destination", "Lyon, Lisbonne…", true)
+duration = Select("duration", "Durée", ["Week-end", "1 semaine", "2 semaines"], true)
+budget = Slider("budget", "Budget", 200, 3000, 100, "€")
+interests = Choice("interests", "Centres d'intérêt", ["Culture", "Gastronomie", "Nature", "Vie nocturne"], true)
+follow = FollowUps(["Plutôt économique", "Avec des enfants", "Sans voiture"])`;
+
+export const EXAMPLES = [MAILS, FIGURES, LIST, SHEET, CHARTS, INTERACTIVE];

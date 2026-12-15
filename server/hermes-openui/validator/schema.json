@@ -23,7 +23,14 @@
       "BarChart": { "$ref": "#/$defs/BarChart" },
       "BarList": { "$ref": "#/$defs/BarList" },
       "DonutChart": { "$ref": "#/$defs/DonutChart" },
-      "Sparkline": { "$ref": "#/$defs/Sparkline" }
+      "Sparkline": { "$ref": "#/$defs/Sparkline" },
+      "FollowUps": { "$ref": "#/$defs/FollowUps" },
+      "Button": { "$ref": "#/$defs/Button" },
+      "Form": { "$ref": "#/$defs/Form" },
+      "Input": { "$ref": "#/$defs/Input" },
+      "Select": { "$ref": "#/$defs/Select" },
+      "Choice": { "$ref": "#/$defs/Choice" },
+      "Slider": { "$ref": "#/$defs/Slider" }
     },
     "required": [
       "Stack",
@@ -45,7 +52,14 @@
       "BarChart",
       "BarList",
       "DonutChart",
-      "Sparkline"
+      "Sparkline",
+      "FollowUps",
+      "Button",
+      "Form",
+      "Input",
+      "Select",
+      "Choice",
+      "Slider"
     ],
     "additionalProperties": false,
     "$defs": {
@@ -81,7 +95,14 @@
           { "$ref": "#/$defs/BarChart" },
           { "$ref": "#/$defs/BarList" },
           { "$ref": "#/$defs/DonutChart" },
-          { "$ref": "#/$defs/Sparkline" }
+          { "$ref": "#/$defs/Sparkline" },
+          { "$ref": "#/$defs/FollowUps" },
+          { "$ref": "#/$defs/Button" },
+          { "$ref": "#/$defs/Form" },
+          { "$ref": "#/$defs/Input" },
+          { "$ref": "#/$defs/Select" },
+          { "$ref": "#/$defs/Choice" },
+          { "$ref": "#/$defs/Slider" }
         ]
       },
       "Row": {
@@ -236,11 +257,12 @@
               "required": ["label"],
               "additionalProperties": false
             }
-          }
+          },
+          "id": { "type": "string" }
         },
         "required": ["items"],
         "additionalProperties": false,
-        "description": "Items to do or buy. note shows on the right (quantity, price, date)."
+        "description": "Items to do or buy. note shows on the right (quantity, price, date). Ticking is saved for this document; id (default \"checklist\") keeps separate lists apart."
       },
       "KeyValue": {
         "type": "object",
@@ -360,6 +382,91 @@
         "required": ["values"],
         "additionalProperties": false,
         "description": "Tiny line (about 24 px high, full width) for a trend inside a Card under a Stat. Default color follows the trend: up success, down danger, flat neutral."
+      },
+      "FollowUps": {
+        "type": "object",
+        "properties": {
+          "items": { "type": "array", "items": { "type": "string" } }
+        },
+        "required": ["items"],
+        "additionalProperties": false,
+        "description": "Row of small suggested next questions in the user's voice. Clicking one sends it as a message. Use at the end of an answer, 2-4 short items."
+      },
+      "Button": {
+        "type": "object",
+        "properties": {
+          "label": { "type": "string" },
+          "message": { "type": "string" },
+          "tone": {
+            "type": "string",
+            "enum": ["danger", "warning", "info", "success", "neutral"]
+          }
+        },
+        "required": ["label", "message"],
+        "additionalProperties": false,
+        "description": "Action button that sends message in the chat as if the user typed it. tone colors it; put several in a Row."
+      },
+      "Form": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "title": { "type": "string" },
+          "fields": { "$ref": "#/$defs/__schema0" },
+          "submit": { "type": "string" }
+        },
+        "required": ["name", "title", "fields"],
+        "additionalProperties": false,
+        "description": "Group of fields (Input, Select, Choice, Slider) with a submit button. On submit sends one message: the title then '- label: value' lines. Use only when you need details before a big answer."
+      },
+      "Input": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "label": { "type": "string" },
+          "placeholder": { "type": "string" },
+          "required": { "type": "boolean" }
+        },
+        "required": ["name", "label"],
+        "additionalProperties": false,
+        "description": "Text input field, only inside a Form. name is the field key, label shows above, required blocks submit until filled."
+      },
+      "Select": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "label": { "type": "string" },
+          "options": { "type": "array", "items": { "type": "string" } },
+          "required": { "type": "boolean" }
+        },
+        "required": ["name", "label", "options"],
+        "additionalProperties": false,
+        "description": "Native dropdown, only inside a Form. options are the choices; required blocks submit until one is chosen."
+      },
+      "Choice": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "label": { "type": "string" },
+          "options": { "type": "array", "items": { "type": "string" } },
+          "multiple": { "type": "boolean" }
+        },
+        "required": ["name", "label", "options"],
+        "additionalProperties": false,
+        "description": "Radio group (single choice default) or checkbox group (multiple true), only inside a Form."
+      },
+      "Slider": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "label": { "type": "string" },
+          "min": { "type": "number" },
+          "max": { "type": "number" },
+          "step": { "type": "number" },
+          "unit": { "type": "string" }
+        },
+        "required": ["name", "label", "min", "max"],
+        "additionalProperties": false,
+        "description": "Range input, only inside a Form. min, max, optional step and unit; shows the current value in French number format with its unit."
       }
     }
   }

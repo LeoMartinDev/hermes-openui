@@ -1,11 +1,13 @@
 import {
   type DirectiveProps,
+  host,
   type PluginContext,
   useQuery,
 } from "@hermes/plugin-sdk";
 import { Renderer } from "@openuidev/react-lang";
-import type { CSSProperties } from "react";
+import { type CSSProperties, useMemo } from "react";
 import { isValidDocId } from "./doc-id";
+import { type Host, HostContext } from "./host";
 import { library } from "./library";
 import { type Settings, settingsToVars } from "./theme";
 
@@ -29,7 +31,7 @@ function Note({ text }: { text: string }) {
 }
 
 export function makeDirective(ctx: PluginContext) {
-  return function OpenUIDirective({ attrs }: DirectiveProps) {
+  return function OpenUIDirective({ attrs, sessionId }: DirectiveProps) {
     const id = attrs.id;
     const valid = isValidDocId(id);
     const doc = useQuery({
@@ -45,6 +47,17 @@ export function makeDirective(ctx: PluginContext) {
       queryFn: () => ctx.rest<Settings>("/settings"),
       refetchInterval: 30_000,
     });
+    const hostValue = useMemo<Host>(
+      () => ({
+        docId: id,
+        send: (text) => host.composer.submit(sessionId ?? null, text),
+        rest: (path, opts) => ctx.rest(path, opts),
+        openUrl: (url) => {
+          void ctx.os.openExternal(url).catch(() => false);
+        },
+      }),
+      [id, sessionId],
+    );
 
     if (!valid)
       return <Note text="OpenUI : identifiant de document invalide." />;
@@ -61,7 +74,9 @@ export function makeDirective(ctx: PluginContext) {
           padding: 1,
         }}
       >
-        <Renderer response={doc.data.source} library={library} />
+        <HostContext.Provider value={hostValue}>
+          <Renderer response={doc.data.source} library={library} />
+        </HostContext.Provider>
       </div>
     );
   };
