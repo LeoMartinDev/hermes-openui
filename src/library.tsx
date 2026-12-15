@@ -1,51 +1,8 @@
-import { createLibrary, defineComponent } from "@openuidev/react-lang";
-import { z } from "zod/v4";
-import { HeadingView, MailCardView, Pill, StackView } from "./views";
-
-const Badge = defineComponent({
-  name: "Badge",
-  description:
-    "Short colored label. tone: high = urgent, medium = to handle, low = informational, neutral = plain tag.",
-  props: z.object({
-    label: z.string(),
-    tone: z.enum(["high", "medium", "low", "neutral"]).optional(),
-  }),
-  component: ({ props }) => <Pill {...props} />,
-});
-
-const Heading = defineComponent({
-  name: "Heading",
-  description:
-    "Section title with an optional one-line subtitle (a count, a date range).",
-  props: z.object({ title: z.string(), subtitle: z.string().optional() }),
-  component: ({ props }) => <HeadingView {...props} />,
-});
-
-const MailCard = defineComponent({
-  name: "MailCard",
-  description:
-    "One email: sender, subject, one-sentence summary of what the user must do, date as the user would say it, priority (high|medium|low), optional short tags.",
-  props: z.object({
-    sender: z.string(),
-    subject: z.string(),
-    summary: z.string(),
-    date: z.string(),
-    priority: z.enum(["high", "medium", "low"]),
-    tags: z.array(z.string()).optional(),
-  }),
-  component: ({ props }) => <MailCardView {...props} />,
-});
-
-const Stack = defineComponent({
-  name: "Stack",
-  description: "Vertical list of blocks. The root of every answer.",
-  props: z.object({
-    children: z.array(z.union([Heading.ref, MailCard.ref, Badge.ref])),
-  }),
-  component: ({ props, renderNode }) => (
-    <StackView>{renderNode(props.children)}</StackView>
-  ),
-});
+import { createLibrary } from "@openuidev/react-lang";
+import { Badge } from "./components/badge/badge";
+import { Heading } from "./components/heading/heading";
+import { MailCard } from "./components/mail-card/mail-card";
+import { Stack } from "./components/stack/stack";
 
 export const library = createLibrary({
   root: "Stack",

@@ -16,15 +16,16 @@ Directives are one line, max 2048 chars and cannot contain braces, hence the fil
 
 ## Layout
 
-| Path                    | What                                                                   |
-| ----------------------- | ---------------------------------------------------------------------- |
-| `src/views.tsx`         | Plain React views (`MailCardView`, `HeadingView`, `Pill`, `StackView`) |
-| `src/library.tsx`       | OpenUI components wired to the views + `EXAMPLE`                       |
-| `src/theme.ts`          | Display settings → CSS variables (whitelisted values only)             |
-| `src/directive.tsx`     | The `::openui` directive (fetch doc + settings, render)                |
-| `src/plugin.tsx`        | Desktop plugin entry                                                   |
-| `server/hermes-openui/` | Backend plugin (copy of `<HERMES_HOME>/plugins/hermes-openui/`)        |
-| `skill/openui-cards/`   | Agent skill; `references/openui-lang.md` is generated                  |
+| Path                     | What                                                            |
+| ------------------------ | --------------------------------------------------------------- |
+| `src/components/<name>/` | One folder per component: view + `defineComponent` + its test   |
+| `src/components/tone.ts` | Shared tone → theme color mapping                               |
+| `src/library.tsx`        | Assembles the components into the OpenUI library + `EXAMPLE`    |
+| `src/theme.ts`           | Display settings → CSS variables (whitelisted values only)      |
+| `src/directive.tsx`      | The `::openui` directive (fetch doc + settings, render)         |
+| `src/plugin.tsx`         | Desktop plugin entry                                            |
+| `server/hermes-openui/`  | Backend plugin (copy of `<HERMES_HOME>/plugins/hermes-openui/`) |
+| `skill/openui-cards/`    | Agent skill; `references/openui-lang.md` is generated           |
 
 ## Components
 
@@ -65,6 +66,7 @@ Backend tests: `PYTHONPATH=/opt/hermes /opt/hermes/.venv/bin/python3 -m unittest
 
 ## Adding a component
 
-1. Pure view in `src/views.tsx` + a render test (no hardcoded colors).
-2. `defineComponent` in `src/library.tsx`, add it to `Stack`'s children union and a group.
+1. New folder `src/components/<name>/` with `<name>.tsx` (pure view + `defineComponent`) and
+   `<name>.test.tsx` (render test, no hardcoded colors).
+2. Register it in `src/library.tsx` (components + a group) and in `Stack`'s children union.
 3. `bun run prompt`, copy the skill to the server, `bun run ship`.

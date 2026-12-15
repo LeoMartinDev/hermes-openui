@@ -1,7 +1,9 @@
-import type { ReactNode } from "react";
+import { defineComponent } from "@openuidev/react-lang";
+import { z } from "zod/v4";
+import { Pill } from "../badge/badge";
+import { TONE_COLOR } from "../tone";
 
-export type Tone = "high" | "medium" | "low" | "neutral";
-export type Priority = Exclude<Tone, "neutral">;
+export type Priority = "high" | "medium" | "low";
 
 export interface MailCardProps {
   sender: string;
@@ -12,76 +14,11 @@ export interface MailCardProps {
   tags?: string[];
 }
 
-const TONE_COLOR: Record<Tone, string> = {
-  high: "var(--ui-red)",
-  medium: "var(--ui-yellow)",
-  low: "var(--ui-blue)",
-  neutral: "var(--ui-text-tertiary)",
-};
-
 const PRIORITY_LABEL: Record<Priority, string> = {
   high: "Urgent",
   medium: "À traiter",
   low: "Info",
 };
-
-export function Pill({
-  label,
-  tone = "neutral",
-}: {
-  label: string;
-  tone?: Tone;
-}) {
-  const color = TONE_COLOR[tone];
-  return (
-    <span
-      style={{
-        padding: "1px 8px",
-        borderRadius: 999,
-        fontSize: "0.75rem",
-        fontWeight: 500,
-        color,
-        background: `color-mix(in srgb, ${color} 14%, transparent)`,
-      }}
-    >
-      {label}
-    </span>
-  );
-}
-
-export function HeadingView({
-  title,
-  subtitle,
-}: {
-  title: string;
-  subtitle?: string;
-}) {
-  return (
-    <div
-      style={{
-        paddingLeft: 8,
-        borderLeft: "3px solid var(--houi-accent, var(--ui-accent))",
-      }}
-    >
-      <div
-        style={{
-          fontSize: "1rem",
-          fontWeight: 600,
-          color: "var(--ui-text-primary)",
-        }}
-      >
-        {title}
-      </div>
-      {subtitle && (
-        <div
-          style={{ fontSize: "0.8125rem", color: "var(--ui-text-tertiary)" }}
-        >
-          {subtitle}
-        </div>
-      )}
-    </div>
-  );
-}
 
 export function MailCardView({
   sender,
@@ -131,17 +68,17 @@ export function MailCardView({
   );
 }
 
-export function StackView({ children }: { children: ReactNode }) {
-  return (
-    <div
-      style={{
-        display: "flex",
-        flexDirection: "column",
-        gap: "var(--houi-gap, 10px)",
-        margin: "8px 0",
-      }}
-    >
-      {children}
-    </div>
-  );
-}
+export const MailCard = defineComponent({
+  name: "MailCard",
+  description:
+    "One email: sender, subject, one-sentence summary of what the user must do, date as the user would say it, priority (high|medium|low), optional short tags.",
+  props: z.object({
+    sender: z.string(),
+    subject: z.string(),
+    summary: z.string(),
+    date: z.string(),
+    priority: z.enum(["high", "medium", "low"]),
+    tags: z.array(z.string()).optional(),
+  }),
+  component: ({ props }) => <MailCardView {...props} />,
+});

@@ -1,8 +1,6 @@
 import { expect, test } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { type MailCardProps, MailCardView, Pill } from "../src/views";
-
-const HARDCODED_COLOR = /#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(/i;
+import { type MailCardProps, MailCardView } from "./mail-card";
 
 const mail: MailCardProps = {
   sender: "Impots.gouv",
@@ -25,11 +23,5 @@ test("MailCard shows every field and the priority label", () => {
   ]) {
     expect(html).toContain(text);
   }
-  expect(html).not.toMatch(HARDCODED_COLOR);
-});
-
-test("Pill uses theme variables only", () => {
-  const html = renderToStaticMarkup(<Pill label="À traiter" tone="medium" />);
-  expect(html).toContain("var(--ui-yellow)");
-  expect(html).not.toMatch(HARDCODED_COLOR);
+  expect(html).not.toMatch(/#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(/i);
 });
