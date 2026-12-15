@@ -9,16 +9,12 @@ export function HeadingView({
   subtitle?: string;
 }) {
   return (
-    <div
-      style={{
-        paddingLeft: 8,
-        borderLeft: "3px solid var(--houi-accent, var(--ui-accent))",
-      }}
-    >
+    <div>
       <div
         style={{
-          fontSize: "1rem",
+          fontSize: "1.0625rem",
           fontWeight: 600,
+          letterSpacing: "-0.01em",
           color: "var(--ui-text-primary)",
         }}
       >
@@ -26,7 +22,11 @@ export function HeadingView({
       </div>
       {subtitle && (
         <div
-          style={{ fontSize: "0.8125rem", color: "var(--ui-text-tertiary)" }}
+          style={{
+            marginTop: 2,
+            fontSize: "0.8125rem",
+            color: "var(--ui-text-tertiary)",
+          }}
         >
           {subtitle}
         </div>

@@ -14,18 +14,33 @@ export function CardView({
   return (
     <section
       style={{
+        position: "relative",
+        overflow: "hidden",
         display: "flex",
         flexDirection: "column",
-        gap: "var(--houi-gap-inner, 6px)",
+        gap: "var(--houi-gap-inner, 8px)",
         minWidth: 0,
-        padding: "var(--houi-pad, 12px 14px)",
-        borderRadius: "var(--houi-radius, 10px)",
-        border: "var(--houi-card-border, 1px solid var(--ui-stroke-secondary))",
-        borderLeft:
-          tone === "neutral" ? undefined : `3px solid ${TONE_COLOR[tone]}`,
+        padding: "var(--houi-pad, 14px 16px)",
+        borderRadius: "var(--houi-radius, 12px)",
+        border: "var(--houi-card-border, 1px solid var(--ui-stroke-tertiary))",
+        background: "var(--houi-card-bg, var(--ui-bg-card))",
         boxShadow: "var(--houi-card-shadow, none)",
       }}
     >
+      {tone !== "neutral" && (
+        // Stripe inside the card, clipped by its radius: no thicker left border to misalign.
+        <span
+          aria-hidden
+          style={{
+            position: "absolute",
+            left: 0,
+            top: 0,
+            bottom: 0,
+            width: 3,
+            background: TONE_COLOR[tone],
+          }}
+        />
+      )}
       {children}
     </section>
   );

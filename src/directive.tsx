@@ -71,7 +71,7 @@ export function makeDirective(ctx: PluginContext) {
           ...(settingsToVars(settings.data) as CSSProperties),
           margin: "8px 0",
           // The transcript clips overflow: without it a card flush with the column edge lost its left border.
-          padding: 1,
+          padding: "1px 2px",
         }}
       >
         <HostContext.Provider value={hostValue}>

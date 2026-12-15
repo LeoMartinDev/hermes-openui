@@ -1,10 +1,10 @@
 import { expect, test } from "bun:test";
 import { settingsToVars } from "../src/theme";
 
-test("defaults match the phase 2 look", () => {
+test("defaults: filled cards, roomier spacing", () => {
   const v = settingsToVars();
-  expect(v["--houi-radius"]).toBe("10px");
-  expect(v["--houi-gap"]).toBe("10px");
+  expect(v["--houi-radius"]).toBe("12px");
+  expect(v["--houi-gap"]).toBe("12px");
   expect(v["--houi-accent"]).toBe("var(--ui-accent)");
 });
 
@@ -26,7 +26,7 @@ test("unknown values fall back to defaults", () => {
     radius: "constructor",
     accent: "red; background:url(x)",
   });
-  expect(v["--houi-radius"]).toBe("10px");
+  expect(v["--houi-radius"]).toBe("12px");
   expect(v["--houi-accent"]).toBe("var(--ui-accent)");
 });
 

@@ -5,7 +5,7 @@ export type Settings = Partial<
 const RADIUS: Record<string, string> = {
   none: "0px",
   small: "6px",
-  medium: "10px",
+  medium: "12px",
   large: "16px",
 };
 const ACCENT: Record<string, string> = {
@@ -28,12 +28,13 @@ function pick(
 export function settingsToVars(s: Settings = {}): Record<string, string> {
   const compact = s.density === "compact";
   return {
-    "--houi-gap": compact ? "6px" : "10px",
-    "--houi-gap-inner": compact ? "3px" : "6px",
-    "--houi-pad": compact ? "8px 10px" : "12px 14px",
-    "--houi-radius": pick(RADIUS, s.radius, "10px"),
+    "--houi-gap": compact ? "6px" : "12px",
+    "--houi-gap-inner": compact ? "4px" : "8px",
+    "--houi-pad": compact ? "10px 12px" : "14px 16px",
+    "--houi-radius": pick(RADIUS, s.radius, "12px"),
     "--houi-card-border":
-      s.card === "flat" ? "none" : "1px solid var(--ui-stroke-secondary)",
+      s.card === "flat" ? "none" : "1px solid var(--ui-stroke-tertiary)",
+    "--houi-card-bg": "var(--ui-bg-card)",
     "--houi-card-shadow":
       s.card === "shadow"
         ? "0 1px 3px color-mix(in srgb, var(--ui-text-primary) 18%, transparent)"
