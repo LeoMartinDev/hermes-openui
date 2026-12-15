@@ -24,6 +24,13 @@ metadata:
 5. Reply with one short sentence of context, then on its own line: `::openui{id="<id>"}`
 6. Do not repeat the cards' content as text.
 
+## Interactivity
+
+- `Checklist` ticks are stored in `/opt/data/plugin-data/hermes-openui/state/<doc-id>.json` under
+  `checklist:<id>` (read it to know what the user ticked; `id` defaults to `checklist`).
+- A message starting with a form title is the user's answer to that `Form` (`- <label>: <value>` lines).
+- `FollowUps` and `Button` clicks also arrive as a normal user message.
+
 ## Display settings
 
 When Léo asks for another look ("cartes plus compactes", "sans bordure"…), write
