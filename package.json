@@ -10,6 +10,7 @@
     "check:imports": "bun scripts/check-imports.ts",
     "prompt": "bun scripts/gen-prompt.ts && bun scripts/gen-validator.ts && bun fmt hermes-openui/skills hermes-openui/validator/schema.json",
     "deploy": "mkdir -p ~/.hermes/desktop-plugins/hermes-openui && cp hermes-openui/desktop/plugin.js ~/.hermes/desktop-plugins/hermes-openui/plugin.js",
+    "screenshots": "bun scripts/screenshots.tsx",
     "ship": "bun run verify && bun run build && bun run check:imports && bun run deploy"
   },
   "dependencies": {

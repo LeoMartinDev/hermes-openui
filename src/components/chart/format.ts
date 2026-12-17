@@ -22,6 +22,23 @@ export function formatCompact(value: number): string {
   return formatNumber(value);
 }
 
+// Axis labels: one format for the whole axis, shortened ("5 k", "10 k") as
+// soon as one tick reaches 10 000, exact otherwise.
+export function formatTicks(ticks: number[]): string[] {
+  const big = ticks.some((tick) => Math.abs(tick) >= 10_000);
+  if (!big) return ticks.map(formatNumber);
+  const millions = ticks.some((tick) => Math.abs(tick) >= 1_000_000);
+  return ticks.map((tick) =>
+    !Number.isFinite(tick)
+      ? "–"
+      : tick === 0
+        ? "0"
+        : millions
+          ? `${compact.format(tick / 1_000_000)} M`
+          : `${compact.format(tick / 1_000)} k`,
+  );
+}
+
 export function formatShare(value: number, total: number): string {
   if (!Number.isFinite(value) || !Number.isFinite(total) || total <= 0) {
     return percent.format(0);

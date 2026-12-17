@@ -2,7 +2,7 @@ import { defineComponent } from "@openuidev/react-lang";
 import { useState } from "react";
 import { z } from "zod/v4";
 import { ChartEmpty } from "../chart/empty";
-import { formatCompact, formatNumber } from "../chart/format";
+import { formatNumber, formatTicks } from "../chart/format";
 import { SeriesLegend } from "../chart/legend";
 import { seriesColor } from "../chart/palette";
 import { areaPath, linePath, type Point } from "../chart/path";
@@ -71,7 +71,7 @@ export function LineChartView({
           aria-label={description}
           style={{ display: "block", height: "auto", fontFamily: "inherit" }}
         >
-          {scale.ticks.map((tick) => {
+          {scale.ticks.map((tick, tickIndex) => {
             const tickY = y(tick);
             return (
               <g key={tick}>
@@ -90,7 +90,7 @@ export function LineChartView({
                   fontSize={10}
                   fill="var(--ui-text-tertiary)"
                 >
-                  {formatCompact(tick)}
+                  {formatTicks(scale.ticks)[tickIndex]}
                 </text>
               </g>
             );

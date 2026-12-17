@@ -73,35 +73,65 @@ export function ChoiceView({
     >
       <legend style={{ ...LABEL_STYLE, padding: 0 }}>{label}</legend>
       <div style={{ display: "flex", flexWrap: "wrap", gap: "6px 12px" }}>
-        {options.map((option, index) => (
-          <label
-            key={`${index}-${option}`}
-            htmlFor={`${id}-${index}`}
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 6,
-              fontFamily: "inherit",
-              fontSize: "0.875rem",
-              color: "var(--ui-text-primary)",
-              cursor: "pointer",
-            }}
-          >
-            <input
-              id={`${id}-${index}`}
-              type={multiple ? "checkbox" : "radio"}
-              name={name ?? id}
-              value={option}
-              checked={current.includes(option)}
-              onChange={() => toggle(option)}
+        {options.map((option, index) => {
+          const checked = current.includes(option);
+          return (
+            <label
+              key={`${index}-${option}`}
+              htmlFor={`${id}-${index}`}
               style={{
-                accentColor: "var(--houi-accent, var(--ui-accent))",
-                margin: 0,
+                position: "relative",
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 6,
+                fontFamily: "inherit",
+                fontSize: "0.875rem",
+                color: "var(--ui-text-primary)",
+                cursor: "pointer",
               }}
-            />
-            {option}
-          </label>
-        ))}
+            >
+              {/* Native input kept for keyboard and screen readers; the box
+                  is drawn with theme colors (a native one stays white in dark mode). */}
+              <input
+                id={`${id}-${index}`}
+                type={multiple ? "checkbox" : "radio"}
+                name={name ?? id}
+                value={option}
+                checked={checked}
+                onChange={() => toggle(option)}
+                style={{
+                  position: "absolute",
+                  opacity: 0,
+                  margin: 0,
+                  pointerEvents: "none",
+                }}
+              />
+              <span
+                aria-hidden
+                style={{
+                  flex: "none",
+                  width: 16,
+                  height: 16,
+                  borderRadius: multiple ? 4 : "50%",
+                  display: "grid",
+                  placeItems: "center",
+                  fontSize: multiple ? 11 : 8,
+                  lineHeight: 1,
+                  color: "var(--houi-accent, var(--ui-accent))",
+                  border: checked
+                    ? "1.5px solid var(--houi-accent, var(--ui-accent))"
+                    : "1.5px solid var(--ui-stroke-primary, var(--ui-text-tertiary))",
+                  background: checked
+                    ? "color-mix(in srgb, var(--houi-accent, var(--ui-accent)) 18%, transparent)"
+                    : "transparent",
+                }}
+              >
+                {checked ? (multiple ? "✓" : "●") : ""}
+              </span>
+              {option}
+            </label>
+          );
+        })}
       </div>
     </fieldset>
   );

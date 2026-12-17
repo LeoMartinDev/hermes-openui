@@ -1,5 +1,10 @@
 import { expect, test } from "bun:test";
-import { formatCompact, formatNumber, formatShare } from "./format";
+import {
+  formatCompact,
+  formatNumber,
+  formatShare,
+  formatTicks,
+} from "./format";
 
 // fr-FR uses narrow no-break spaces; compare on plain spaces.
 const plain = (value: string) => value.replace(/[\u00a0\u202f]/g, " ");
@@ -23,4 +28,14 @@ test("shares are percentages of the total", () => {
   expect(plain(formatShare(1, 3))).toBe("33,3 %");
   expect(plain(formatShare(1, 0))).toBe("0 %");
   expect(plain(formatShare(-5, 100))).toBe("0 %");
+});
+
+test("an axis uses one format for all its ticks", () => {
+  expect(formatTicks([0, 5000, 10_000, 15_000]).map(plain)).toEqual([
+    "0",
+    "5 k",
+    "10 k",
+    "15 k",
+  ]);
+  expect(formatTicks([0, 500, 1000]).map(plain)).toEqual(["0", "500", "1 000"]);
 });
